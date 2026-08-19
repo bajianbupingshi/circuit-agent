@@ -66,6 +66,6 @@ commit_id = porcelain.commit(
 print(f"[3/4] 提交完成: {commit_id.decode()[:12]}")
 
 # push
-porcelain.push(repo, remote_url, b"refs/heads/main:refs/heads/main", force=True)
+porcelain.push(repo, remote_url, b"refs/heads/master:refs/heads/main", force=True)
 print(f"[4/4] 推送成功!")
 print(f"\n仓库地址: {public_url}")
