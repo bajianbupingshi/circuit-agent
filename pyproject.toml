@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circuit-agent"
+version = "0.1.0"
+description = "仿真电路领域 AI Agent 框架：编排、工具、记忆、知识、评估、数据中台"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "httpx>=0.26",
+    "numpy>=1.24",
+    "python-dotenv>=1.0",
+    "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.27"]
+mcp = ["mcp>=1.0"]
+rag = ["chromadb>=0.4", "sentence-transformers>=2.2"]
+viz = ["matplotlib>=3.8", "pillow>=10.0"]
+
+[project.scripts]
+circuit-agent = "circuit_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

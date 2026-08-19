@@ -1,0 +1,39 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-6",
+  "small_model": "anthropic/claude-haiku-4-5",
+  "default_agent": "circuit-architect",
+  "instructions": ["AGENTS.md"],
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+  "agent": {
+    "circuit-architect": {
+      "mode": "primary",
+      "permission": {
+        "bash": { "*": "allow" },
+        "edit": "allow",
+        "webfetch": "allow"
+      }
+    }
+  },
+  "mcp": {
+    "eda-sim": {
+      "type": "local",
+      "command": ["py", "-3.12", "mcp/eda_sim/server.py"],
+      "enabled": true,
+      "environment": {
+        "PYTHONPATH": "src"
+      }
+    }
+  },
+  "plugin": ["./.opencode/plugin/eda_telemetry.ts"],
+  "permission": {
+    "bash": {
+      "*": "ask"
+    }
+  },
+  "experimental": {
+    "mcp_timeout": 30000
+  }
+}

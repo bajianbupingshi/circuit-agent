@@ -1,0 +1,7 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: error: design information not provided. please provide the circuit details (schematic, netlist, or specifications) so i can generate the spice testbench.
+
+Note: No ".plot", ".print", or ".fourier" lines; no simulations run

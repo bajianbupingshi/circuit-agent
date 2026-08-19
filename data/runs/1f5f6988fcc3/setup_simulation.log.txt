@@ -1,0 +1,16 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * testbench for cmos inverter
+
+warning, can't find model 'pmos' from line
+    m1 out in vdd vdd pmos w=1u l=0.18u
+warning, can't find model 'nmos' from line
+    m2 out in vss vss nmos w=0.5u l=0.18u
+Error on line 6 or its substitute:
+  m1 out in vdd vdd pmos w=1u l=0.18u
+could not find a valid modelname
+    Simulation interrupted due to error!
+
+Note: No ".plot", ".print", or ".fourier" lines; no simulations run

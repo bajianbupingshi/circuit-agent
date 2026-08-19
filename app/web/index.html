@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>circuit-agent · 仿真电路 AI Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">circuit<span class="accent">-agent</span></div>
+  <nav>
+    <button class="tab active" data-view="tasks">任务</button>
+    <button class="tab" data-view="eval">评估</button>
+    <span id="health-dot" class="dot" title="health"></span>
+  </nav>
+</header>
+
+<!-- 视图 1：任务列表 -->
+<main id="view-tasks" class="view active">
+  <section class="card">
+    <h2>提交任务</h2>
+    <textarea id="task-request" rows="3"
+      placeholder="用自然语言描述仿真任务，例如：验证一个 RC 低通滤波器的 -3dB 截止频率约为 159Hz"></textarea>
+    <div class="row">
+      <select id="task-example">
+        <option value="">— 示例任务 —</option>
+        <option>验证一个 RC 低通滤波器的 -3dB 截止频率约为 159Hz</option>
+        <option>验证 LDO 负载调整率是否优于 0.5 mV/mA</option>
+        <option>评估五管 OTA 的开环增益与单位增益带宽</option>
+      </select>
+      <button id="task-submit" class="primary">提交任务</button>
+    </div>
+    <p class="hint">仿真步骤执行前需要人工审批（Human-in-the-loop）。</p>
+  </section>
+
+  <section class="card">
+    <h2>任务列表</h2>
+    <table id="task-table">
+      <thead><tr><th>ID</th><th>需求</th><th>状态</th><th>创建</th><th>完成</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="task-empty" class="hint" hidden>暂无任务</p>
+  </section>
+</main>
+
+<!-- 视图 2：任务详情 -->
+<main id="view-detail" class="view">
+  <button class="back" onclick="showView('tasks')">← 返回任务列表</button>
+  <section class="card">
+    <div class="row space">
+      <h2 id="detail-title">任务</h2>
+      <span id="detail-status" class="badge"></span>
+    </div>
+    <p id="detail-request" class="request"></p>
+    <div id="approval-panel" class="approval" hidden>
+      <div>⚠ 该任务包含仿真步骤，等待人工审批</div>
+      <input id="reject-reason" placeholder="驳回理由（可选）">
+      <div class="row">
+        <button id="btn-approve" class="primary">通过</button>
+        <button id="btn-reject" class="danger">驳回</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2>执行计划</h2>
+      <ol id="step-timeline" class="timeline"></ol>
+    </section>
+    <section class="card">
+      <h2>实时事件</h2>
+      <pre id="event-stream" class="events"></pre>
+    </section>
+  </div>
+
+  <section class="card" id="result-card" hidden>
+    <h2>执行结果</h2>
+    <div id="result-body"></div>
+  </section>
+</main>
+
+<!-- 视图 3：评估 -->
+<main id="view-eval" class="view">
+  <section class="card">
+    <div class="row space">
+      <h2>场景回归</h2>
+      <button id="eval-run" class="primary">跑回归</button>
+    </div>
+    <table id="scenario-table">
+      <thead><tr><th>场景</th><th>分析</th><th>corner</th><th>spec</th><th>理论对照</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section class="card" id="eval-result-card" hidden>
+    <h2 id="eval-result-title">回归结果</h2>
+    <div id="eval-result-body"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

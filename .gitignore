@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.env
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
+.vectorstore/
+data/chroma/
+# 大体积工具链与 PDK（本地构建依赖，不入仓库）
+.tools/
+data/pdks/
+data/app.db
+data/app.db-shm
+data/app.db-wal
+# 运行时生成的产物
+data/multimodal/samples/
+data/memory/*.json

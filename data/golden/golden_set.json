@@ -1,0 +1,165 @@
+[
+  {
+    "name": "RC 低通滤波器",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "gain_159hz": -3.00595,
+      "bw_3db": 158.78
+    }
+  },
+  {
+    "name": "LDO 负载调整率 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "meas_vout_noload": 1.836181,
+      "meas_vout_full": 1.825707,
+      "meas_loadreg_mvperma": 0.209489
+    }
+  },
+  {
+    "name": "五管 OTA (SKY130 real, open-loop AC)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "gain_dc": 38.51527,
+      "ugf": 31206000.0
+    }
+  },
+  {
+    "name": "带隙基准 (behavioral, TC sweep)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "vref_m20": 1.23819,
+      "vref_100": 1.237205,
+      "tc_ppm": -6.631938
+    }
+  },
+  {
+    "name": "共源放大器 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "gain_db": 17.67401,
+      "fug": 12677700.0
+    }
+  },
+  {
+    "name": "电流镜 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "iout_a": -0.0002,
+      "i_lo": -0.000193,
+      "i_hi": -0.000206,
+      "rout_ohm": 102798.0
+    }
+  },
+  {
+    "name": "五管 OTA 闭环稳定性 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "v_start": 0.89687,
+      "v_final": 0.906686,
+      "v_peak": 0.906692,
+      "overshoot_pct": 0.059847,
+      "step_gain": 0.981616
+    }
+  },
+  {
+    "name": "Sallen-Key 二阶低通 (Butterworth)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "gain_dc": -0.000396,
+      "fc_3db": 1020.94,
+      "gain_2fc": -12.27318
+    }
+  },
+  {
+    "name": "施密特触发器迟滞 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "vmax": 1.809959,
+      "vmin": -3.7e-05,
+      "vth_up": 0.93472,
+      "vth_dn": 0.456911,
+      "hyst_v": 0.477809
+    }
+  },
+  {
+    "name": "RC 高通滤波器",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "gain_159hz": -3.017464,
+      "fc_3db": 159.805
+    }
+  },
+  {
+    "name": "电阻分压器",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "vout": 2.2
+    }
+  },
+  {
+    "name": "源极跟随器 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "gain_db": -2.359806,
+      "zf": 30466100.0
+    }
+  },
+  {
+    "name": "CMOS 反相器 VTC (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "voh": 1.800001,
+      "vol": 0.0,
+      "vm": 0.726093
+    }
+  },
+  {
+    "name": "环形振荡器 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "t1": 0.0,
+      "t2": 0.0,
+      "period": 0.0,
+      "freq_hz": 684353000.0
+    }
+  },
+  {
+    "name": "交叉耦合锁存器写入保持 (SKY130 real)",
+    "spec_pass": true,
+    "errors": [],
+    "expected_root_causes": [],
+    "meas": {
+      "v_after_write1": 1.8,
+      "v_after_write0": 0.0
+    }
+  }
+]
